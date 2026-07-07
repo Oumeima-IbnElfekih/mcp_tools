@@ -122,3 +122,98 @@ Never commit this file to GitHub.
 
 ------------------------------------------------------------------------
 
+## 🖥️ Intégration avec Claude Desktop (Bonus)
+
+Ce serveur MCP utilise le transport **STDIO (Standard Input/Output)**, ce qui le rend compatible avec **Claude Desktop**.
+
+### Étape 1 : Localiser le fichier de configuration
+
+Modifiez le fichier `claude_desktop_config.json` situé à l'un des emplacements suivants :
+
+- **Windows**
+
+```text
+%APPDATA%\Claude\claude_desktop_config.json
+```
+
+- **macOS**
+
+```text
+~/Library/Application Support/Claude/claude_desktop_config.json
+```
+
+---
+
+### Étape 2 : Ajouter le serveur MCP
+
+Ajoutez la configuration suivante dans le fichier :
+
+```json
+{
+  "mcpServers": {
+    "corporate-tools": {
+      "command": "python",
+      "args": [
+        "/chemin/absolu/vers/votre/projet/server.py"
+      ],
+      "env": {}
+    }
+  }
+}
+```
+
+> **Remarque :** Remplacez `/chemin/absolu/vers/votre/projet/server.py` par le chemin absolu de votre fichier `server.py`.
+
+---
+
+### Exemple sous Windows
+
+```json
+{
+  "mcpServers": {
+    "corporate-tools": {
+      "command": "python",
+      "args": [
+        "/chemin/absolu/vers/votre/projet/server.py"
+      ],
+      "env": {}
+    }
+  }
+}
+```
+
+---
+
+### Exemple sous macOS
+
+```json
+{
+  "mcpServers": {
+    "corporate-tools": {
+      "command": "python3",
+      "args": [
+        "/chemin/absolu/vers/votre/projet/server.py"
+      ],
+      "env": {}
+    }
+  }
+}
+```
+
+---
+
+### Étape 3 : Redémarrer Claude Desktop
+
+Après avoir enregistré le fichier de configuration :
+
+1. Fermez complètement **Claude Desktop**.
+2. Relancez l'application.
+3. Le serveur **Corporate Tools** sera automatiquement démarré par Claude.
+
+---
+
+### Vérification
+
+Si la configuration est correcte, Claude Desktop détectera automatiquement le serveur MCP et les outils.
+
+Vous pouvez alors interagir avec ces outils directement depuis Claude Desktop.
